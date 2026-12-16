@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmtn4fvlhpf6h"]
+
+[ext_resource type="Script" uid="uid://b8rwjgk414w85" path="res://src/player.gd" id="1_ehvfd"]
+[ext_resource type="Texture2D" uid="uid://bhtwgdykjbccu" path="res://assets/player/player1.png" id="1_gmfve"]
+[ext_resource type="PackedScene" uid="uid://bg8llc5htq1t7" path="res://src/shot.tscn" id="2_bktlc"]
+[ext_resource type="Texture2D" uid="uid://dmywe5c74384p" path="res://assets/player/player2.png" id="2_ehvfd"]
+[ext_resource type="PackedScene" uid="uid://dsbp7g7dbscr6" path="res://src/explosion.tscn" id="3_pg28d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bktlc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pg28d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gmfve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ehvfd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_ehvfd")
+shot_scene = ExtResource("2_bktlc")
+explosion_scene = ExtResource("3_pg28d")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(6, 0)
+scale = Vector2(2.8, 2.8)
+shape = SubResource("RectangleShape2D_bktlc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_pg28d")
+frame_progress = 0.18267208
+
+[node name="ShootTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

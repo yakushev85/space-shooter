@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://bgtago7hbxk6j"]
+
+[ext_resource type="Script" uid="uid://bvnm4sn8res1" path="res://src/enemy_light.gd" id="1_7s0gy"]
+[ext_resource type="Texture2D" uid="uid://b0xjmcp3sgljt" path="res://assets/enemy3/enemy3_1.png" id="1_d2iog"]
+[ext_resource type="Texture2D" uid="uid://dr621fvgkb73q" path="res://assets/enemy3/enemy3_2.png" id="2_7s0gy"]
+[ext_resource type="PackedScene" uid="uid://dsbp7g7dbscr6" path="res://src/explosion.tscn" id="2_dqo1q"]
+[ext_resource type="PackedScene" uid="uid://txhwk7x258b" path="res://src/enemy_shot.tscn" id="3_vv2v7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d2iog"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vv2v7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_d2iog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7s0gy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyLight" type="Node2D"]
+script = ExtResource("1_7s0gy")
+explosion_scene = ExtResource("2_dqo1q")
+shot_scene = ExtResource("3_vv2v7")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, 0)
+scale = Vector2(2.2, 2.2)
+shape = SubResource("CapsuleShape2D_d2iog")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-24, -29)
+sprite_frames = SubResource("SpriteFrames_vv2v7")
+frame_progress = 0.111638084
+centered = false
+
+[node name="ShotTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timer_timeout"]

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bg8llc5htq1t7"]
+
+[ext_resource type="Texture2D" uid="uid://drj1xoc0w3tnc" path="res://assets/shot.png" id="1_8s75o"]
+[ext_resource type="Script" uid="uid://c5wl5e6jbqxkr" path="res://src/shot.gd" id="1_l32fq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l32fq"]
+size = Vector2(16, 4)
+
+[node name="Shot" type="Node2D"]
+script = ExtResource("1_l32fq")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_l32fq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8s75o")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://7xx7kytpa6uw"]
+
+[ext_resource type="Texture2D" uid="uid://wmtyc3mrxmfu" path="res://assets/enemy1/enemy1_1.png" id="1_ami6t"]
+[ext_resource type="Script" uid="uid://bjg8qhyijb5nl" path="res://src/bomb.gd" id="1_v3wct"]
+[ext_resource type="PackedScene" uid="uid://dsbp7g7dbscr6" path="res://src/explosion.tscn" id="2_pxusk"]
+[ext_resource type="Texture2D" uid="uid://kowxqeoseh7x" path="res://assets/enemy1/enemy1_2.png" id="2_v3wct"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pxusk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nobdq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ami6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_v3wct")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bomb" type="Node2D"]
+script = ExtResource("1_v3wct")
+explosion_scene = ExtResource("2_pxusk")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_pxusk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nobdq")
+frame_progress = 0.27065966
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

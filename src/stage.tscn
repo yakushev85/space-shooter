@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://dxl4u8rxcv5pm"]
+
+[ext_resource type="Script" uid="uid://5r2fbu3ikrdg" path="res://src/stage.gd" id="1_12l2y"]
+[ext_resource type="Texture2D" uid="uid://c3w1ki31eerxm" path="res://assets/bg.png" id="1_ntm8r"]
+[ext_resource type="PackedScene" uid="uid://dmtn4fvlhpf6h" path="res://src/player.tscn" id="2_ntwpd"]
+[ext_resource type="PackedScene" uid="uid://b5kbwk1k42miv" path="res://src/rock.tscn" id="2_wg7ce"]
+[ext_resource type="PackedScene" uid="uid://7xx7kytpa6uw" path="res://src/bomb.tscn" id="3_udtb2"]
+[ext_resource type="PackedScene" uid="uid://bgtago7hbxk6j" path="res://src/enemy_light.tscn" id="4_gwcd7"]
+[ext_resource type="FontFile" uid="uid://b1f8qe2em47mm" path="res://assets/fonts/WigglyCurvesRegular.ttf" id="5_b5ibw"]
+[ext_resource type="PackedScene" uid="uid://bimmrkvhnipwf" path="res://src/enemy_heavy.tscn" id="5_wiiyh"]
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1_12l2y")
+rock_scene = ExtResource("2_wg7ce")
+bomb_scene = ExtResource("3_udtb2")
+enemy_light_scene = ExtResource("4_gwcd7")
+enemy_heavy_scene = ExtResource("5_wiiyh")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_ntm8r")
+
+[node name="Player" parent="." instance=ExtResource("2_ntwpd")]
+position = Vector2(147, 361)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 120.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("5_b5ibw")
+theme_override_font_sizes/font_size = 20
+text = "Score: 000000"
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+offset_left = 478.0
+offset_top = 287.0
+offset_right = 785.0
+offset_bottom = 380.0
+theme_override_fonts/font = ExtResource("5_b5ibw")
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER
+press Enter to retry."
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UI"]
+offset_left = 1093.0
+offset_top = 9.0
+offset_right = 1274.0
+offset_bottom = 37.0
+theme_override_fonts/font = ExtResource("5_b5ibw")
+theme_override_font_sizes/font_size = 20
+text = "High Score: 000000"
+horizontal_alignment = 2
+
+[node name="StartButton" type="Button" parent="UI"]
+offset_left = 429.0
+offset_top = 273.0
+offset_right = 859.0
+offset_bottom = 388.0
+theme_override_fonts/font = ExtResource("5_b5ibw")
+theme_override_font_sizes/font_size = 80
+text = "Start Game"
+
+[connection signal="game_over" from="Player" to="." method="_on_player_game_over"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="pressed" from="UI/StartButton" to="." method="_on_button_pressed"]

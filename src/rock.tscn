@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://b5kbwk1k42miv"]
+
+[ext_resource type="Script" uid="uid://cjcc482vfkob1" path="res://src/rock.gd" id="1_3xvij"]
+[ext_resource type="Texture2D" uid="uid://ckg8qs4ahr36q" path="res://assets/rock1.png" id="1_wyfgd"]
+[ext_resource type="Texture2D" uid="uid://cceb82n0lh4dy" path="res://assets/rock2.png" id="2_5s80d"]
+[ext_resource type="PackedScene" uid="uid://dsbp7g7dbscr6" path="res://src/explosion.tscn" id="2_yxsjb"]
+[ext_resource type="Texture2D" uid="uid://b86k4wtc5roqb" path="res://assets/rock3.png" id="3_2mnh2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wyfgd"]
+
+[node name="Rock" type="Node2D"]
+script = ExtResource("1_3xvij")
+explosion_scene = ExtResource("2_yxsjb")
+
+[node name="Var1" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="Var1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Var1/Area2D"]
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("CapsuleShape2D_wyfgd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Var1"]
+texture = ExtResource("1_wyfgd")
+
+[node name="Var2" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="Var2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Var2/Area2D"]
+rotation = 1.5707964
+scale = Vector2(3.5, 3.5)
+shape = SubResource("CapsuleShape2D_wyfgd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Var2"]
+texture = ExtResource("2_5s80d")
+
+[node name="Var3" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="Var3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Var3/Area2D"]
+rotation = 1.5707964
+scale = Vector2(1.8, 1.8)
+shape = SubResource("CapsuleShape2D_wyfgd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Var3"]
+texture = ExtResource("3_2mnh2")
+
+[connection signal="area_entered" from="Var1/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Var2/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Var3/Area2D" to="." method="_on_area_2d_area_entered"]

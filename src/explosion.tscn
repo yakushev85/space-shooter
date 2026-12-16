@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://dsbp7g7dbscr6"]
+
+[ext_resource type="Texture2D" uid="uid://ccj032jm1hoqb" path="res://assets/blowup/blowup1.png" id="1_e886b"]
+[ext_resource type="Script" uid="uid://bg26tjomi1prp" path="res://src/explosion.gd" id="1_h1do6"]
+[ext_resource type="Texture2D" uid="uid://ynfpuneffwan" path="res://assets/blowup/blowup2.png" id="2_h1do6"]
+[ext_resource type="Texture2D" uid="uid://q3xdfxtf51w3" path="res://assets/blowup/blowup3.png" id="3_u6xdu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wgvwa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e886b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_h1do6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u6xdu")
+}],
+"loop": false,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Explosion" type="Node2D"]
+script = ExtResource("1_h1do6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_wgvwa")
+frame = 2
+frame_progress = 0.0112355985
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
