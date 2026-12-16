@@ -1,4 +1,4 @@
-![Alt text](app/icon.png)
+![Alt text](space_shooter.png)
 
 # Description
 
