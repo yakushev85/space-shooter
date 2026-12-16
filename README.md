@@ -2,7 +2,7 @@
 
 # Description
 
-Classic space shooter game with spaceship in space. Shooting asteroids and enemies, gain scores.
+Classic space shooter game. Shooting asteroids and enemies, gain scores.
 
 # Requirements
 
