@@ -43,15 +43,7 @@ func load_fdata():
 	
 	if data_file.is_open():
 		high_score = data_file.get_var()
-		
-		var str_score = str(high_score)
-		var to_add_zero = 6 - len(str_score)
-		
-		if to_add_zero > 0:
-			for i in range(to_add_zero):
-				str_score = "0" + str_score
-		
-		$UI/HighScoreLabel.text = "High Score " + str(str_score)
+		$UI/HighScoreLabel.text = "High Score " + format_score(high_score)
 	else:
 		print("Can't load ", FILENAME_DATA)
 	
@@ -77,65 +69,30 @@ func _input(event):
 		start_game()
 
 
-func gen_rock():
-	var rock_instance = rock_scene.instantiate()
+func gen_obj(obj_scene: PackedScene, is_rock = false):
+	var obj_instance = obj_scene.instantiate()
 	
 	var max_width = get_viewport_rect().size.x
 	var max_height = get_viewport_rect().size.y
 	var gen_y = randi_range(RESPAWN_OFFSET, max_height - RESPAWN_OFFSET)
 	
-	rock_instance.position = Vector2(max_width, gen_y)
-	rock_instance.set_rtype(randi_range(1, 3))
-	rock_instance.scored.connect(_on_player_scored)
-	add_child(rock_instance)
-	
-	
-func gen_bomb():
-	var bomb_instance = bomb_scene.instantiate()
-	
-	var max_width = get_viewport_rect().size.x
-	var max_height = get_viewport_rect().size.y
-	var gen_y = randi_range(RESPAWN_OFFSET, max_height - RESPAWN_OFFSET)
-	
-	bomb_instance.position = Vector2(max_width, gen_y)
-	bomb_instance.scored.connect(_on_player_scored)
-	add_child(bomb_instance)
-
-
-func gen_enemy_light():
-	var enemy_light_instance = enemy_light_scene.instantiate()
-	
-	var max_width = get_viewport_rect().size.x
-	var max_height = get_viewport_rect().size.y
-	var gen_y = randi_range(RESPAWN_OFFSET, max_height - RESPAWN_OFFSET)
-	
-	enemy_light_instance.position = Vector2(max_width, gen_y)
-	enemy_light_instance.scored.connect(_on_player_scored)
-	add_child(enemy_light_instance)
-
-
-func gen_enemy_heavy():
-	var enemy_heavy_instance = enemy_heavy_scene.instantiate()
-	
-	var max_width = get_viewport_rect().size.x
-	var max_height = get_viewport_rect().size.y
-	var gen_y = randi_range(RESPAWN_OFFSET, max_height - RESPAWN_OFFSET)
-	
-	enemy_heavy_instance.position = Vector2(max_width, gen_y)
-	enemy_heavy_instance.scored.connect(_on_player_scored)
-	add_child(enemy_heavy_instance)
+	obj_instance.position = Vector2(max_width, gen_y)
+	if is_rock:
+		obj_instance.set_rtype(randi_range(1, 3))
+	obj_instance.scored.connect(_on_player_scored)
+	add_child(obj_instance)
 
 
 func _on_spawn_timer_timeout() -> void:
 	var ri = randi_range(1, spawn_objects)
 	if ri <= 3:
-		gen_rock()
+		gen_obj(rock_scene, true)
 	elif ri == 4:
-		gen_bomb()
+		gen_obj(bomb_scene)
 	elif ri == 5:
-		gen_enemy_light()
+		gen_obj(enemy_light_scene)
 	else:
-		gen_enemy_heavy()
+		gen_obj(enemy_heavy_scene)
 	
 	count_spawn_objects += 1
 	
@@ -155,15 +112,7 @@ func _on_spawn_timer_timeout() -> void:
 
 func update_score(score_to_add: int):
 	score += score_to_add
-	
-	var str_score = str(score)
-	var to_add_zero = 6 - len(str_score)
-	
-	if to_add_zero > 0:
-		for i in range(to_add_zero):
-			str_score = "0" + str_score
-			
-	$UI/ScoreLabel.text = "Score: " + str_score
+	$UI/ScoreLabel.text = "Score: " + format_score(score)
 
 
 func clear_score():
@@ -192,3 +141,14 @@ func _on_player_scored(sc: int):
 
 func _on_button_pressed() -> void:
 	start_game()
+	
+	
+func format_score(sc: int) -> String:
+	var str_score = str(sc)
+	var to_add_zero = 6 - len(str_score)
+	
+	if to_add_zero > 0:
+		for i in range(to_add_zero):
+			str_score = "0" + str_score
+	
+	return str_score
