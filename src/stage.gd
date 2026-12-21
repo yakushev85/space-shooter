@@ -27,7 +27,7 @@ func start_game():
 	load_fdata()
 	$SpawnTimer.start()
 	$UI/GameOverLabel.hide()
-	$UI/StartButton.hide()
+	$UI/StartGameLabel.hide()
 	$Player.is_game_over = false
 	$Player.show()
 	clear_score()
@@ -128,8 +128,9 @@ func update_hight_score():
 
 func _on_player_game_over() -> void:
 	$UI/GameOverLabel.show()
+	$UI/StartGameLabel.show()
 	$SpawnTimer.stop()
-	$Player.is_game_over = true
+	$Player.is_game_over = true 
 	
 	if score > high_score:
 		update_hight_score()
@@ -137,10 +138,6 @@ func _on_player_game_over() -> void:
 
 func _on_player_scored(sc: int):
 	update_score(sc)
-
-
-func _on_button_pressed() -> void:
-	start_game()
 	
 	
 func format_score(sc: int) -> String:
