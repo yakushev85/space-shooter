@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://7xx7kytpa6uw"]
+[gd_scene format=3 uid="uid://7xx7kytpa6uw"]
 
 [ext_resource type="Texture2D" uid="uid://wmtyc3mrxmfu" path="res://assets/enemy1/enemy1_1.png" id="1_ami6t"]
 [ext_resource type="Script" uid="uid://bjg8qhyijb5nl" path="res://src/bomb.gd" id="1_v3wct"]
@@ -16,22 +16,22 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_v3wct")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="Bomb" type="Node2D"]
+[node name="Bomb" type="Node2D" unique_id=1969802586]
 script = ExtResource("1_v3wct")
 explosion_scene = ExtResource("2_pxusk")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=894825737]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1601053584]
 scale = Vector2(3, 3)
 shape = SubResource("CircleShape2D_pxusk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=897157595]
 sprite_frames = SubResource("SpriteFrames_nobdq")
 frame_progress = 0.27065966
 

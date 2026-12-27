@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dsbp7g7dbscr6"]
+[gd_scene format=3 uid="uid://dsbp7g7dbscr6"]
 
 [ext_resource type="Texture2D" uid="uid://ccj032jm1hoqb" path="res://assets/blowup/blowup1.png" id="1_e886b"]
 [ext_resource type="Script" uid="uid://bg26tjomi1prp" path="res://src/explosion.gd" id="1_h1do6"]
@@ -17,15 +17,15 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_u6xdu")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 6.0
 }]
 
-[node name="Explosion" type="Node2D"]
+[node name="Explosion" type="Node2D" unique_id=144287295]
 script = ExtResource("1_h1do6")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2113673603]
 sprite_frames = SubResource("SpriteFrames_wgvwa")
 frame = 2
 frame_progress = 0.0112355985

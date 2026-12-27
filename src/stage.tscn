@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dxl4u8rxcv5pm"]
+[gd_scene format=3 uid="uid://dxl4u8rxcv5pm"]
 
 [ext_resource type="Script" uid="uid://5r2fbu3ikrdg" path="res://src/stage.gd" id="1_12l2y"]
 [ext_resource type="Texture2D" uid="uid://c3w1ki31eerxm" path="res://assets/bg.png" id="1_ntm8r"]
@@ -9,26 +9,30 @@
 [ext_resource type="FontFile" uid="uid://b1f8qe2em47mm" path="res://assets/fonts/WigglyCurvesRegular.ttf" id="5_b5ibw"]
 [ext_resource type="PackedScene" uid="uid://bimmrkvhnipwf" path="res://src/enemy_heavy.tscn" id="5_wiiyh"]
 
-[node name="Stage" type="Node2D"]
+[node name="Stage" type="Node2D" unique_id=384021606]
 script = ExtResource("1_12l2y")
 rock_scene = ExtResource("2_wg7ce")
 bomb_scene = ExtResource("3_udtb2")
 enemy_light_scene = ExtResource("4_gwcd7")
 enemy_heavy_scene = ExtResource("5_wiiyh")
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=1282382913]
 position = Vector2(640, 360)
 texture = ExtResource("1_ntm8r")
 
-[node name="Player" parent="." instance=ExtResource("2_ntwpd")]
+[node name="Background2" type="Sprite2D" parent="." unique_id=84168738]
+position = Vector2(1917, 360)
+texture = ExtResource("1_ntm8r")
+
+[node name="Player" parent="." unique_id=1201440031 instance=ExtResource("2_ntwpd")]
 position = Vector2(147, 361)
 
-[node name="SpawnTimer" type="Timer" parent="."]
+[node name="SpawnTimer" type="Timer" parent="." unique_id=974153748]
 one_shot = true
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1955622697]
 
-[node name="ScoreLabel" type="Label" parent="UI"]
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=2136308811]
 offset_left = 10.0
 offset_top = 9.0
 offset_right = 120.0
@@ -37,7 +41,7 @@ theme_override_fonts/font = ExtResource("5_b5ibw")
 theme_override_font_sizes/font_size = 20
 text = "Score: 000000"
 
-[node name="GameOverLabel" type="Label" parent="UI"]
+[node name="GameOverLabel" type="Label" parent="UI" unique_id=345885389]
 offset_left = 476.0
 offset_top = 225.0
 offset_right = 790.0
@@ -47,7 +51,7 @@ theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="HighScoreLabel" type="Label" parent="UI"]
+[node name="HighScoreLabel" type="Label" parent="UI" unique_id=1287088228]
 offset_left = 1093.0
 offset_top = 9.0
 offset_right = 1274.0
@@ -57,7 +61,7 @@ theme_override_font_sizes/font_size = 20
 text = "High Score: 000000"
 horizontal_alignment = 2
 
-[node name="StartGameLabel" type="Label" parent="UI"]
+[node name="StartGameLabel" type="Label" parent="UI" unique_id=1580624296]
 offset_left = 496.0
 offset_top = 330.0
 offset_right = 785.0

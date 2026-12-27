@@ -6,7 +6,7 @@ Classic space shooter game. Shooting asteroids and enemies, gain scores.
 
 # Requirements
 
-Godot Engine v 4.5
+Godot Engine v 4.8
 
 # Export to HTML
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bgtago7hbxk6j"]
+[gd_scene format=3 uid="uid://bgtago7hbxk6j"]
 
 [ext_resource type="Script" uid="uid://bvnm4sn8res1" path="res://src/enemy_light.gd" id="1_7s0gy"]
 [ext_resource type="Texture2D" uid="uid://b0xjmcp3sgljt" path="res://assets/enemy3/enemy3_1.png" id="1_d2iog"]
@@ -17,30 +17,30 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_7s0gy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="EnemyLight" type="Node2D"]
+[node name="EnemyLight" type="Node2D" unique_id=258938229]
 script = ExtResource("1_7s0gy")
 explosion_scene = ExtResource("2_dqo1q")
 shot_scene = ExtResource("3_vv2v7")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=411982681]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1482912869]
 position = Vector2(-4, 0)
 scale = Vector2(2.2, 2.2)
 shape = SubResource("CapsuleShape2D_d2iog")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=24232285]
 position = Vector2(-24, -29)
 sprite_frames = SubResource("SpriteFrames_vv2v7")
 frame_progress = 0.111638084
 centered = false
 
-[node name="ShotTimer" type="Timer" parent="."]
+[node name="ShotTimer" type="Timer" parent="." unique_id=258521935]
 wait_time = 2.0
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

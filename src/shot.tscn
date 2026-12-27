@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bg8llc5htq1t7"]
+[gd_scene format=3 uid="uid://bg8llc5htq1t7"]
 
 [ext_resource type="Texture2D" uid="uid://drj1xoc0w3tnc" path="res://assets/shot.png" id="1_8s75o"]
 [ext_resource type="Script" uid="uid://c5wl5e6jbqxkr" path="res://src/shot.gd" id="1_l32fq"]
@@ -6,15 +6,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l32fq"]
 size = Vector2(16, 4)
 
-[node name="Shot" type="Node2D"]
+[node name="Shot" type="Node2D" unique_id=1369307931]
 script = ExtResource("1_l32fq")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=593353872]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1612108819]
 shape = SubResource("RectangleShape2D_l32fq")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1538798904]
 texture = ExtResource("1_8s75o")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

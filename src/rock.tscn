@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b5kbwk1k42miv"]
+[gd_scene format=3 uid="uid://b5kbwk1k42miv"]
 
 [ext_resource type="Script" uid="uid://cjcc482vfkob1" path="res://src/rock.gd" id="1_3xvij"]
 [ext_resource type="Texture2D" uid="uid://ckg8qs4ahr36q" path="res://assets/rock1.png" id="1_wyfgd"]
@@ -8,44 +8,44 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wyfgd"]
 
-[node name="Rock" type="Node2D"]
+[node name="Rock" type="Node2D" unique_id=48476224]
 script = ExtResource("1_3xvij")
 explosion_scene = ExtResource("2_yxsjb")
 
-[node name="Var1" type="Node2D" parent="."]
+[node name="Var1" type="Node2D" parent="." unique_id=702031347]
 
-[node name="Area2D" type="Area2D" parent="Var1"]
+[node name="Area2D" type="Area2D" parent="Var1" unique_id=1198422076]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Var1/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Var1/Area2D" unique_id=2008979298]
 rotation = 1.5707964
 scale = Vector2(1.8, 1.8)
 shape = SubResource("CapsuleShape2D_wyfgd")
 
-[node name="Sprite2D" type="Sprite2D" parent="Var1"]
+[node name="Sprite2D" type="Sprite2D" parent="Var1" unique_id=1671526931]
 texture = ExtResource("1_wyfgd")
 
-[node name="Var2" type="Node2D" parent="."]
+[node name="Var2" type="Node2D" parent="." unique_id=1891893543]
 
-[node name="Area2D" type="Area2D" parent="Var2"]
+[node name="Area2D" type="Area2D" parent="Var2" unique_id=595139463]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Var2/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Var2/Area2D" unique_id=437637129]
 rotation = 1.5707964
 scale = Vector2(3.5, 3.5)
 shape = SubResource("CapsuleShape2D_wyfgd")
 
-[node name="Sprite2D" type="Sprite2D" parent="Var2"]
+[node name="Sprite2D" type="Sprite2D" parent="Var2" unique_id=1651007896]
 texture = ExtResource("2_5s80d")
 
-[node name="Var3" type="Node2D" parent="."]
+[node name="Var3" type="Node2D" parent="." unique_id=1375812741]
 
-[node name="Area2D" type="Area2D" parent="Var3"]
+[node name="Area2D" type="Area2D" parent="Var3" unique_id=774484055]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Var3/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Var3/Area2D" unique_id=979272462]
 rotation = 1.5707964
 scale = Vector2(1.8, 1.8)
 shape = SubResource("CapsuleShape2D_wyfgd")
 
-[node name="Sprite2D" type="Sprite2D" parent="Var3"]
+[node name="Sprite2D" type="Sprite2D" parent="Var3" unique_id=966668072]
 texture = ExtResource("3_2mnh2")
 
 [connection signal="area_entered" from="Var1/Area2D" to="." method="_on_area_2d_area_entered"]

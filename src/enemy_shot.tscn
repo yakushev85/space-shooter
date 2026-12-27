@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://txhwk7x258b"]
+[gd_scene format=3 uid="uid://txhwk7x258b"]
 
 [ext_resource type="Texture2D" uid="uid://j2lbfutdvqv6" path="res://assets/enemy_shot.png" id="1_2qspj"]
 [ext_resource type="Script" uid="uid://c3gwtpgclj8x2" path="res://src/enemy_shot.gd" id="1_fdxoj"]
@@ -7,16 +7,16 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdxoj"]
 size = Vector2(16, 4)
 
-[node name="EnemyShot" type="Node2D"]
+[node name="EnemyShot" type="Node2D" unique_id=872603866]
 script = ExtResource("1_fdxoj")
 explosion_scene = ExtResource("2_4cjb5")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1760763861]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=590696442]
 shape = SubResource("RectangleShape2D_fdxoj")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1305273841]
 texture = ExtResource("1_2qspj")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
